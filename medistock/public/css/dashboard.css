@@ -1,0 +1,108 @@
+/* extra styles for the new dashboard (loaded after style.css) */
+
+.dash { display: flex; flex-direction: column; gap: 20px; }
+
+/* 5 cards in a row */
+.dash .kpi-row-5 { grid-template-columns: repeat(5, 1fr); }
+.dash .kpi-card .pill { white-space: normal; line-height: 1.4; }
+.dash .kpi-value { font-size: 22px; word-break: break-word; }
+
+/* charts: height comes from the chart box, the insight sits under it */
+.dash .chart-card { height: auto; }
+.dash .chart-box { flex: none; height: 230px; }
+.dash .dash-row-a { grid-template-columns: 2fr 1fr; }
+
+/* the sentence that explains the chart */
+.dash .insight {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--slate-200);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--slate-600);
+}
+.dash .table-card .insight { margin: 12px 0 8px; }
+
+/* filter buttons row */
+.dash .dash-toolbar { margin: 0; }
+
+/* Voided / Returned tag in Recent Sales */
+.dash .mini-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background-color: var(--amber-50);
+    color: var(--amber-600);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+@media (max-width: 1300px) {
+    .dash .kpi-row-5 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1000px) {
+    .dash .dash-row-a { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+    .dash .kpi-row-5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+    .dash .kpi-row-5 { grid-template-columns: 1fr; }
+}
+
+/* while the new numbers are loading */
+.dash.is-loading .kpi-row,
+.dash.is-loading .charts-row { opacity: 0.55; transition: opacity 0.15s; }
+.dash .dash-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dash .dash-status { font-size: 12px; color: var(--slate-600); }
+.dash .dash-status-error { color: var(--danger-600); font-weight: 600; }
+
+/* "No data" message on top of an empty chart */
+.dash .chart-empty {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    text-align: center;
+    color: var(--slate-400);
+    font-size: 13px;
+}
+.dash .chart-empty[style*="block"] { display: flex !important; }
+
+/* ---------- v2 additions ---------- */
+.dash .dash-link { margin-left: auto; text-decoration: none; }
+
+/* warning card on top */
+.dash .alert-card { border-left: 4px solid #d97706; }
+.dash .alert-card .card-note a { color: var(--primary-600); font-weight: 600; text-decoration: none; }
+.dash .alert-card .card-head { margin-bottom: 12px; }
+
+/* tables with many columns: the browser decides the width of the columns */
+.dash .auto-table { table-layout: auto; }
+.dash .auto-table th, .dash .auto-table td { padding-right: 12px; vertical-align: middle; }
+.dash .table-card .card-head { margin-bottom: 14px; }
+
+/* status words */
+.dash .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.dash .badge-red { background: #fef2f2; color: #dc2626; }
+.dash .badge-dark { background: #7f1d1d; color: #fff; }
+.dash .badge-amber { background: #fff7ed; color: #c2410c; }
+.dash .badge-yellow { background: #fefce8; color: #a16207; }
+.dash .badge-blue { background: #eff6ff; color: #2563eb; }
+.dash .badge-green { background: #ecfdf5; color: #059669; }
+.dash .badge-gray { background: #f1f5f9; color: #475569; }
+
+/* stock table: filter buttons, search, scroll */
+.dash .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.dash .chip { padding: 6px 12px; border: 1px solid var(--slate-200); border-radius: 999px; background: #fff; color: var(--slate-600); font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit; }
+.dash .chip:hover { border-color: var(--primary-600); }
+.dash .chip.active { background: var(--primary-600); border-color: var(--primary-600); color: #fff; }
+.dash .stock-search { padding: 7px 12px; border: 1px solid var(--slate-200); border-radius: 8px; font-size: 12px; font-family: inherit; min-width: 200px; }
+.dash .stock-scroll { max-height: 440px; overflow: auto; }
+.dash .stock-scroll thead th { position: sticky; top: 0; background: #fff; z-index: 1; }
+.dash .stock-scroll tfoot td { position: sticky; bottom: 0; background: #f8fafc; border-top: 2px solid var(--slate-200); font-size: 12px; }
+.dash .expired-money { color: #dc2626; }
+.dash .kpi-card .pill { white-space: normal; line-height: 1.4; }
